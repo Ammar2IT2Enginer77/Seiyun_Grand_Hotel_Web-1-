@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seiyun Grand Hotel | تجربة الإقامة الفاخرة والحجز التفاعلي</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+
+  <div class="topbar">
+    <div class="container">
+      <span>🏛️ سياسة الفندق: Check-in 2:00 PM | Check-out 12:00 PM</span>
+      <span>👤 موظف الاستقبال المناوب: Ammar (Morning Shift)</span>
+    </div>
+  </div>
+
+  <header class="hotel-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">🏨</div>
+        <div>
+          <h1>Seiyun Grand Hotel</h1>
+          <span class="status-badge">● استقبال وحجز فوري على مدار الساعة</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="search-box">
+          <input type="text" id="searchInput" placeholder="ابحث برقم الغرفة أو النوع...">
+        </div>
+        <div class="view-switch">
+          <a class="view-btn active" href="index.html">واجهة النزلاء</a>
+          <a class="view-btn" href="staff.html">بوابة الموظفين 🔐</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section class="cinematic-hero">
+    <img class="hero-bg-img" src="images/hotel-hero.jpg" alt="Seiyun Grand Hotel">
+    <div class="hero-overlay"></div>
+    <div class="hero-glow"></div>
+
+    <div class="container hero-content">
+      <span class="promo-tag">✨ ضيافة فاخرة في قلب سيئون • خصم 15% لنزلاء VIP</span>
+      <h2>إقامة ملكية تجمع بين <span class="gradient-text">الفخامة والراحة</span></h2>
+      <p>استعرض الغرف القياسية والأجنحة الملكية، خصص عدد الليالي والمرافق الإضافية كالمسبح والسبا، واحصل على إيصالك الفندقي الفوري عبر واتساب.</p>
+      <div class="hero-actions">
+        <a href="#roomsCatalog" class="btn-gold">🛏️ استكشف الغرف والأجنحة</a>
+        <a href="#facilitiesSection" class="btn-outline">🏊 المرافق والإضافات</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong id="heroTotalRooms">3</strong><span>إجمالي الغرف</span></div>
+        <div><strong id="heroAvailableRooms">3</strong><span>غرف متاحة الآن</span></div>
+        <div><strong>15%</strong><span>خصم لنزلاء VIP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="categories-bar" id="roomsCatalog">
+    <div class="container categories-list" id="categoryButtons">
+      <button type="button" class="cat-btn active" data-filter="all">✨ جميع الغرف</button>
+      <button type="button" class="cat-btn" data-filter="Standard">🛏️ غرف قياسية (Standard)</button>
+      <button type="button" class="cat-btn" data-filter="Suite">👑 أجنحة ملكية (Royal Suite)</button>
+      <button type="button" class="cat-btn" data-filter="available">✅ المتاحة فقط</button>
+    </div>
+  </nav>
+
+  <main class="container section">
+    <div class="section-header">
+      <div>
+        <h2>الغرف والأجنحة المتوفرة</h2>
+        <span class="hint-sub">اضغط على أي غرفة لمعاينتها وتحديد عدد الليالي والإضافات وخصم VIP</span>
+      </div>
+      <span class="items-count" id="roomsCountBadge">0 غرف</span>
+    </div>
+
+    <div class="rooms-grid" id="roomsGrid"></div>
+  </main>
+
+  <section class="container section" id="facilitiesSection">
+    <div class="section-header">
+      <div>
+        <h2>المرافق والإضافات الفندقية (Facilities &amp; Add-ons)</h2>
+        <span class="hint-sub">خدمات إضافية غير الجاكوزي يمكنك إضافتها عند حجز أي غرفة</span>
+      </div>
+    </div>
+    <div class="facilities-grid" id="facilitiesGrid"></div>
+  </section>
+
+  <!-- Room Interactive Stage Modal -->
+  <div class="stage-overlay" id="roomStage">
+    <div class="stage-modal">
+      <button type="button" class="stage-close" id="closeStageBtn">✕</button>
+      <div class="stage-visual">
+        <img id="stageImg" src="" alt="Room preview">
+      </div>
+      <div class="stage-details">
+        <div>
+          <span class="stage-cat-tag" id="stageTag">Standard Room</span>
+          <h3 id="stageTitle">غرفة #101</h3>
+          <p id="stageDesc"></p>
+        </div>
+
+        <div class="stage-option-group">
+          <label>اختر عدد الليالي:</label>
+          <div class="nights-pills" id="nightsPills">
+            <button type="button" class="night-pill active" data-nights="1">ليلة واحدة</button>
+            <button type="button" class="night-pill" data-nights="2">ليلتان</button>
+            <button type="button" class="night-pill" data-nights="3">3 ليالٍ</button>
+            <button type="button" class="night-pill" data-nights="5">5 ليالٍ</button>
+          </div>
+        </div>
+
+        <div class="stage-option-group">
+          <label>إضافات المسبح والمرافق (اختر ما يناسبك):</label>
+          <div class="addons-pills" id="stageAddonsPills"></div>
+        </div>
+
+        <label class="vip-toggle-box">
+          <input type="checkbox" id="stageVipCheck" style="width:18px; height:18px; accent-color:#d4a853;">
+          <span>تفعيل خصم نزيل VIP (خصم 15% على الإجمالي)</span>
+        </label>
+
+        <div class="stage-footer">
+          <div class="stage-price-box">
+            <span>التكلفة المقدرة</span>
+            <strong id="stageTotalPrice">$0.00</strong>
+          </div>
+          <button type="button" class="btn-gold" id="confirmAddBookingBtn">+ أضف إلى فاتورة الحجز</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Receipt Button -->
+  <button type="button" class="floating-cart-btn" id="openCartBtn">
+    <span class="cart-badge" id="cartQtyBadge">0</span>
+    <span>🧾 معاينة فاتورة الحجز</span>
+    <strong id="cartAmountBadge" style="color:var(--gold-bright);">$0.00</strong>
+  </button>
+
+  <!-- Luxury Thermal Receipt Drawer -->
+  <div class="cart-modal-overlay" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>🧾 إيصال الحجز الفندقي (Receipt)</h3>
+        <button type="button" class="close-drawer" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="drawer-body">
+        <div class="luxury-receipt">
+          <div class="receipt-brand-head">
+            <div class="rcp-logo">🏨</div>
+            <h4>SEIYUN GRAND HOTEL</h4>
+            <p>إيصال حجز رقم <strong id="receiptOrderNum">#SGH-1001</strong></p>
+            <span class="rcp-date" id="receiptDateTime"></span>
+          </div>
+
+          <div class="receipt-dashed-line"></div>
+          <div id="receiptItemsList"></div>
+          <div class="receipt-dashed-line"></div>
+
+          <div class="receipt-summary">
+            <div class="rcp-row"><span>عدد الغرف:</span><strong id="rcpRoomsCount">0</strong></div>
+            <div class="rcp-row"><span>خصم VIP (15%):</span><strong id="rcpDiscount" style="color:#b45309;">-$0.00</strong></div>
+            <div class="rcp-row rcp-grand-total"><span>الإجمالي المستحق:</span><strong id="rcpGrandTotal">$0.00</strong></div>
+          </div>
+
+          <div class="receipt-barcode">
+            <div class="barcode-lines"></div>
+            <span>* SEIYUN-GRAND-HOTEL-VIP *</span>
+          </div>
+        </div>
+
+        <div class="order-form-card">
+          <h4>👤 بيانات النزيل (Guest)</h4>
+          <div class="form-row-2">
+            <input type="text" id="guestNameInput" placeholder="اسم النزيل *">
+            <input type="tel" id="guestPhoneInput" placeholder="رقم الهاتف (7+ أرقام)">
+          </div>
+          <div class="form-row-2">
+            <input type="text" id="guestNatInput" value="Yemeni" placeholder="الجنسية">
+            <select id="guestVipSelect">
+              <option value="false">نزيل عادي</option>
+              <option value="true">نزيل VIP (خصم 15%)</option>
+            </select>
+          </div>
+          <input type="text" id="bookingNotesInput" placeholder="ملاحظات لموظف الاستقبال (Ammar)...">
+        </div>
+      </div>
+
+      <div class="drawer-footer">
+        <button type="button" class="whatsapp-submit-btn" id="confirmWhatsappBookingBtn">
+          📲 اعتماد الحجز وإرسال الفاتورة عبر واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-notify" id="toastNotify"></div>
+
+  <footer class="hotel-footer">
+    <div class="container">
+      Seiyun Grand Hotel — مشروع نظام إدارة الفندق (Java OOP ➝ Web Edition)
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/guest.js"></script>
+</body>
+</html>

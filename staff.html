@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الموظفين والإدارة | Seiyun Grand Hotel</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <div class="topbar">
+    <div class="container">
+      <span>🏛️ سياسة الفندق: Check-in 2:00 PM | Check-out 12:00 PM</span>
+      <span>🔐 بوابة العمل الداخلية — Seiyun Grand Hotel</span>
+    </div>
+  </div>
+
+  <header class="hotel-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html">
+        <div class="brand-logo">🏨</div>
+        <div>
+          <h1>Seiyun Grand Hotel</h1>
+          <span class="status-badge">● بوابة الموظفين والإدارة</span>
+        </div>
+      </a>
+
+      <div class="header-controls">
+        <div class="view-switch">
+          <a class="view-btn" href="index.html">واجهة النزلاء</a>
+          <a class="view-btn active" href="staff.html">بوابة الموظفين 🔐</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Login View -->
+  <section class="login-shell" id="loginSection">
+    <div class="login-modal-box">
+      <h2>🔐 تسجيل دخول الموظفين</h2>
+      <p style="margin:0 0 16px; font-size:13.5px; color:var(--muted);">أدخل بيانات حسابك للوصول حسب صلاحياتك في الفندق.</p>
+
+      <form id="staffLoginForm" class="admin-form">
+        <div>
+          <label for="loginUserInput">اسم المستخدم</label>
+          <input id="loginUserInput" type="text" required placeholder="اسم المستخدم">
+        </div>
+        <div>
+          <label for="loginPassInput">كلمة المرور</label>
+          <input id="loginPassInput" type="password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn-gold" style="justify-content:center;">دخول لبوابة العمل</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Staff & Admin Portal -->
+  <main class="container admin-section" id="staffPortalSection" style="display:none;">
+    <div class="role-banner">
+      <div>
+        <strong id="staffRoleTitle" style="font-size:17px; color:var(--gold-bright);">مرحباً</strong>
+        <p id="staffRoleDesc" style="margin:2px 0 0; font-size:13px; color:#d1d5db;"></p>
+      </div>
+      <button type="button" class="btn-outline" id="logoutStaffBtn">تسجيل الخروج 🚪</button>
+    </div>
+
+    <div class="admin-grid">
+      <div class="admin-card">
+        <h3>👋 الترحيب بنزيل (Receptionist)</h3>
+        <form id="welcomeGuestForm" class="admin-form">
+          <div>
+            <label for="welcomeGuestName">اسم النزيل</label>
+            <input id="welcomeGuestName" type="text" required placeholder="مثال: سالم علي">
+          </div>
+          <button type="submit" class="btn-gold" style="justify-content:center;">إصدار رسالة الترحيب</button>
+        </form>
+        <div id="welcomeOutputBox" style="margin-top:12px; font-size:13px; color:var(--green); font-weight:700;"></div>
+      </div>
+
+      <div class="admin-card admin-only-block" id="addRoomCard">
+        <h3>➕ إضافة غرفة جديدة (صلاحية الإدارة)</h3>
+        <form id="adminAddRoomForm" class="admin-form">
+          <div>
+            <label for="adminRoomType">نوع الغرفة</label>
+            <select id="adminRoomType">
+              <option value="Standard">Standard Room (غرفة عادية)</option>
+              <option value="Suite">Royal Suite (جناح ملكي)</option>
+            </select>
+          </div>
+          <div class="form-row-2">
+            <div>
+              <label for="adminRoomNum">رقم الغرفة</label>
+              <input id="adminRoomNum" type="number" min="1" required placeholder="103">
+            </div>
+            <div>
+              <label for="adminRoomPrice">السعر لليلة ($)</label>
+              <input id="adminRoomPrice" type="number" min="1" step="0.5" required placeholder="80">
+            </div>
+          </div>
+          <div id="adminStandardWrap">
+            <label for="adminBedCount">عدد الأسرّة</label>
+            <input id="adminBedCount" type="number" min="1" value="2">
+          </div>
+          <div id="adminSuiteWrap" style="display:none;">
+            <label style="display:flex; align-items:center; gap:8px; cursor:pointer; color:#fff;">
+              <input id="adminHasJacuzzi" type="checkbox" checked style="width:auto;">
+              <span>تحتوي على جاكوزي (Jacuzzi)</span>
+            </label>
+          </div>
+          <div>
+            <label for="adminRoomImgPath">مسار أو رابط الصورة (اختياري)</label>
+            <input id="adminRoomImgPath" type="text" placeholder="مثال: images/room103.jpg">
+          </div>
+          <div>
+            <label for="adminRoomImgFile">أو رفع صورة من جهازك</label>
+            <input id="adminRoomImgFile" type="file" accept="image/*">
+          </div>
+          <button type="submit" class="btn-gold" style="justify-content:center;">حفظ وإضافة الغرفة</button>
+        </form>
+      </div>
+
+      <div class="admin-card admin-only-block" id="addFacilityCard">
+        <h3>✨ إضافة مرفق / خدمة إضافية (للإدارة)</h3>
+        <form id="adminAddFacilityForm" class="admin-form">
+          <div>
+            <label for="facNameInput">اسم المرفق أو الإضافة</label>
+            <input id="facNameInput" type="text" required placeholder="مثال: صالة رياضية VIP">
+          </div>
+          <div>
+            <label for="facPriceInput">التكلفة الإضافية ($)</label>
+            <input id="facPriceInput" type="number" min="0" step="1" required placeholder="25">
+          </div>
+          <div>
+            <label for="facDescInput">الوصف المختصر</label>
+            <input id="facDescInput" type="text" required placeholder="دخول مفتوح طوال فترة الإقامة">
+          </div>
+          <div>
+            <label for="facImgPathInput">مسار أو رابط الصورة (اختياري)</label>
+            <input id="facImgPathInput" type="text" placeholder="images/gym.jpg">
+          </div>
+          <div>
+            <label for="facImgFileInput">أو رفع صورة من جهازك</label>
+            <input id="facImgFileInput" type="file" accept="image/*">
+          </div>
+          <button type="submit" class="btn-gold" style="justify-content:center;">إضافة المرفق للقائمة</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="admin-card">
+      <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-bottom:12px;">
+        <h3 style="margin:0;">📋 إدارة الغرف والحجوزات</h3>
+        <button type="button" class="mini-btn admin-only-block" id="resetDataBtn">↺ استعادة البيانات الافتراضية</button>
+      </div>
+      <div class="admin-table-wrap">
+        <table class="admin-table">
+          <thead>
+            <tr>
+              <th>رقم الغرفة</th>
+              <th>النوع</th>
+              <th>السعر/ليلة</th>
+              <th>الحالة</th>
+              <th>الإجراءات المتاحة لدورك</th>
+            </tr>
+          </thead>
+          <tbody id="adminRoomsTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-notify" id="toastNotify"></div>
+
+  <footer class="hotel-footer">
+    <div class="container">
+      Seiyun Grand Hotel — بوابة الموظفين والإدارة
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/staff.js"></script>
+</body>
+</html>
